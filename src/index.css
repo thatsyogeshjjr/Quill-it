@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 16% 96%;
+    --foreground: 220 20% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 14%;
+
+    --primary: 36 80% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 90%;
+    --secondary-foreground: 220 20% 14%;
+
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 36 60% 92%;
+    --accent-foreground: 36 80% 30%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 36 80% 50%;
+
+    --radius: 0.375rem;
+
+    --sidebar-background: 220 16% 94%;
+    --sidebar-foreground: 220 20% 14%;
+    --sidebar-primary: 36 80% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 90%;
+    --sidebar-accent-foreground: 220 20% 14%;
+    --sidebar-border: 220 13% 87%;
+    --sidebar-ring: 36 80% 50%;
+
+    /* Screenplay-specific tokens */
+    --script-page: 0 0% 100%;
+    --script-text: 220 20% 10%;
+    --script-gutter: 220 14% 94%;
+    --script-highlight: 36 80% 50%;
+    --script-cursor: 36 80% 50%;
+    --toolbar-bg: 0 0% 100%;
+    --toolbar-border: 220 13% 87%;
+    --menu-hover: 36 60% 95%;
+    --status-bg: 220 16% 94%;
+  }
+
+  .dark {
+    --background: 225 20% 8%;
+    --foreground: 220 14% 90%;
+
+    --card: 225 18% 11%;
+    --card-foreground: 220 14% 90%;
+
+    --popover: 225 18% 11%;
+    --popover-foreground: 220 14% 90%;
+
+    --primary: 36 80% 55%;
+    --primary-foreground: 225 20% 8%;
+
+    --secondary: 225 16% 16%;
+    --secondary-foreground: 220 14% 85%;
+
+    --muted: 225 16% 16%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 36 40% 16%;
+    --accent-foreground: 36 80% 70%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 14% 18%;
+    --input: 225 14% 18%;
+    --ring: 36 80% 55%;
+
+    --sidebar-background: 225 20% 7%;
+    --sidebar-foreground: 220 14% 85%;
+    --sidebar-primary: 36 80% 55%;
+    --sidebar-primary-foreground: 225 20% 8%;
+    --sidebar-accent: 225 16% 14%;
+    --sidebar-accent-foreground: 220 14% 85%;
+    --sidebar-border: 225 14% 18%;
+    --sidebar-ring: 36 80% 55%;
+
+    --script-page: 225 18% 12%;
+    --script-text: 220 14% 88%;
+    --script-gutter: 225 20% 10%;
+    --script-highlight: 36 80% 55%;
+    --script-cursor: 36 80% 55%;
+    --toolbar-bg: 225 18% 11%;
+    --toolbar-border: 225 14% 18%;
+    --menu-hover: 36 40% 14%;
+    --status-bg: 225 20% 7%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    overflow: hidden;
+  }
+}
+
+/* Screenplay editor specific styles */
+.screenplay-font {
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 12pt;
+  line-height: 1.08;
+}
+
+.script-page {
+  background: hsl(var(--script-page));
+  color: hsl(var(--script-text));
+  width: 8.5in;
+  min-height: 11in;
+  padding: 1in 1in 1in 1.5in;
+  box-shadow: 0 18px 60px hsl(var(--foreground) / 0.12);
+  border: 1px solid hsl(var(--border));
+}
+
+.script-line {
+  min-height: 1em;
+  outline: none;
+  caret-color: hsl(var(--script-cursor));
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.script-line:focus {
+  background: hsl(var(--script-highlight) / 0.06);
+  box-shadow: -0.25rem 0 0 hsl(var(--script-highlight) / 0.35);
+}
+
+.script-line.scene-heading {
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.script-line.action {
+  /* default margins */
+}
+
+.script-line.character {
+  text-transform: uppercase;
+  margin-left: 2.2in;
+}
+
+.script-line.parenthetical {
+  margin-left: 1.6in;
+  max-width: 3.5in;
+}
+
+.script-line.parenthetical::before {
+  content: '';
+}
+
+.script-line.dialogue {
+  margin-left: 1.0in;
+  max-width: 4.5in;
+}
+
+.script-line.transition {
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.script-line.centered {
+  text-align: center;
+}
+
+/* Element type indicator */
+.element-indicator {
+  color: hsl(var(--muted-foreground));
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Custom scrollbar */
+.script-editor-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.script-editor-scroll::-webkit-scrollbar-track {
+  background: hsl(var(--script-gutter));
+}
+.script-editor-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+.script-editor-scroll::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+.typewriter-scroll {
+  scroll-padding-top: 45vh;
+  scroll-padding-bottom: 45vh;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .script-page {
+    width: min(100vw - 2rem, 8.5in);
+    padding: 0.75in 0.5in 0.75in 0.75in;
+  }
+
+  .script-line.character {
+    margin-left: 1.2in;
+  }
+
+  .script-line.parenthetical {
+    margin-left: 0.9in;
+  }
+
+  .script-line.dialogue {
+    margin-left: 0.6in;
+  }
+}
